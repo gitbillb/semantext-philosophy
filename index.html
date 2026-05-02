@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semantext — Semantic Ownership for the AI Age</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── ROOT ───────────────────────────────────────────────── */
+:root {
+  --void:    #07080a;
+  --deep:    #0d1018;
+  --panel:   #121620;
+  --border:  #1e2430;
+  --muted:   #3a4255;
+  --dim:     #6b7591;
+  --text:    #c8ccda;
+  --bright:  #e8ecf5;
+  --white:   #f4f6fc;
+
+  --signal:  #4fc9a4;        /* teal — knode colour */
+  --amber:   #e8a94a;        /* gold — prompt event */
+  --indigo:  #7c6ee0;        /* purple — the-all */
+  --rust:    #d4674a;        /* rust — semantic gravity */
+  --ice:     #5cb3d4;        /* ice blue — credential */
+
+  --f-serif: 'Cormorant Garamond', Georgia, serif;
+  --f-mono:  'DM Mono', monospace;
+  --f-sans:  'Instrument Sans', system-ui, sans-serif;
+
+  --ease:    cubic-bezier(0.16, 1, 0.3, 1);
+  --r:       6px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--void);
+  color: var(--text);
+  font-family: var(--f-sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* grain overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9999; opacity: .4;
+}
+
+/* ── NAV ────────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 2.5rem;
+  background: rgba(7,8,10,.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+}
+.nav-brand {
+  font-family: var(--f-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: .04em;
+  text-decoration: none;
+}
+.nav-brand span { color: var(--signal); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-family: var(--f-mono);
+  font-size: .78rem;
+  color: var(--dim);
+  text-decoration: none;
+  letter-spacing: .08em;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--bright); }
+.nav-cta {
+  font-family: var(--f-mono);
+  font-size: .78rem;
+  padding: .45rem 1.1rem;
+  background: transparent;
+  border: 1px solid var(--signal);
+  color: var(--signal);
+  border-radius: var(--r);
+  cursor: pointer;
+  letter-spacing: .06em;
+  transition: background .2s, color .2s;
+}
+.nav-cta:hover { background: var(--signal); color: var(--void); }
+
+/* ── HERO ───────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; align-items: center;
+  overflow: hidden;
+  padding: 6rem 2.5rem 4rem;
+}
+#heroCanvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  opacity: .55;
+}
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 720px;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-family: var(--f-mono);
+  font-size: .75rem;
+  color: var(--signal);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.hero-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--signal);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .4; transform: scale(.6); }
+}
+.hero-h1 {
+  font-family: var(--f-serif);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+}
+.hero-h1 em {
+  font-style: italic;
+  color: var(--signal);
+}
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--dim);
+  max-width: 520px;
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+.hero-sub strong { color: var(--text); font-weight: 500; }
+.hero-category {
+  font-family: var(--f-mono);
+  font-size: .78rem;
+  color: var(--indigo);
+  letter-spacing: .08em;
+  margin-bottom: 2.5rem;
+  display: flex; align-items: center; gap: .6rem;
+}
+.hero-category::before {
+  content: '';
+  display: inline-block;
+  width: 20px; height: 1px;
+  background: var(--indigo);
+}
+.hero-btns { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.btn-primary {
+  font-family: var(--f-mono);
+  font-size: .82rem;
+  padding: .7rem 1.6rem;
+  background: var(--signal);
+  color: var(--void);
+  border: none; border-radius: var(--r);
+  cursor: pointer;
+  letter-spacing: .05em;
+  font-weight: 500;
+  transition: transform .2s var(--ease), box-shadow .2s;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(79,201,164,.3);
+}
+.btn-ghost {
+  font-family: var(--f-mono);
+  font-size: .82rem;
+  padding: .7rem 1.6rem;
+  background: transparent;
+  color: var(--dim);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  cursor: pointer;
+  letter-spacing: .05em;
+  transition: color .2s, border-color .2s;
+  text-decoration: none;
+}
+.btn-ghost:hover { color: var(--bright); border-color: var(--muted); }
+
+/* ── SHARED SECTION ─────────────────────────────────────── */
+section { padding: 6rem 2.5rem; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--f-mono);
+  font-size: .72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: .75rem;
+}
+.eyebrow.teal { color: var(--signal); }
+.eyebrow.amber { color: var(--amber); }
+.eyebrow.indigo { color: var(--indigo); }
+.eyebrow.rust { color: var(--rust); }
+.section-h2 {
+  font-family: var(--f-serif);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.section-h2 em { font-style: italic; }
+.section-lead {
+  font-size: 1.05rem;
+  color: var(--dim);
+  max-width: 620px;
+  line-height: 1.7;
+}
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 0 2.5rem;
+}
+
+/* ── THE-ALL SECTION ────────────────────────────────────── */
+.theall-section { background: var(--deep); }
+.theall-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-top: 3rem;
+}
+.theall-canvas-wrap {
+  position: relative;
+  height: 340px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--void);
+}
+#theallCanvas { width: 100%; height: 100%; }
+.theall-label {
+  position: absolute;
+  bottom: 1rem; left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--f-mono);
+  font-size: .7rem;
+  color: var(--dim);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.theall-text p {
+  font-size: .95rem;
+  color: var(--dim);
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+.theall-text p strong { color: var(--text); font-weight: 500; }
+.quote-block {
+  border-left: 3px solid var(--signal);
+  padding: 1rem 1.2rem;
+  margin: 1.5rem 0;
+  background: rgba(79,201,164,.04);
+  border-radius: 0 var(--r) var(--r) 0;
+}
+.quote-block p {
+  font-family: var(--f-serif);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--bright);
+  line-height: 1.6;
+  margin: 0;
+}
+.quote-block cite {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: .7rem;
+  color: var(--dim);
+  letter-spacing: .08em;
+  margin-top: .5rem;
+  font-style: normal;
+}
+
+/* ── PE SECTION ─────────────────────────────────────────── */
+.pe-section { background: var(--void); }
+.pe-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 3rem;
+}
+.pe-card {
+  background: var(--deep);
+  padding: 1.5rem;
+  transition: background .2s;
+}
+.pe-card:hover { background: var(--panel); }
+.pe-label {
+  font-family: var(--f-mono);
+  font-size: .72rem;
+  color: var(--amber);
+  letter-spacing: .1em;
+  margin-bottom: .5rem;
+}
+.pe-title {
+  font-family: var(--f-serif);
+  font-size: 1.05rem;
+  color: var(--white);
+  font-weight: 400;
+  margin-bottom: .5rem;
+}
+.pe-desc {
+  font-size: .82rem;
+  color: var(--dim);
+  line-height: 1.6;
+}
+.pe-principle {
+  background: var(--panel);
+  border: 1px solid var(--amber);
+  border-radius: var(--r);
+  padding: 1.5rem 2rem;
+  margin-top: 2.5rem;
+  display: flex; gap: 1.5rem; align-items: flex-start;
+}
+.pe-principle-icon {
+  font-family: var(--f-serif);
+  font-size: 2.5rem;
+  color: var(--amber);
+  line-height: 1;
+  flex-shrink: 0;
+}
+.pe-principle-text strong {
+  display: block;
+  font-family: var(--f-sans);
+  font-size: .9rem;
+  color: var(--bright);
+  margin-bottom: .4rem;
+}
+.pe-principle-text span {
+  font-size: .88rem;
+  color: var(--dim);
+}
+
+/* ── KNODE SECTION ──────────────────────────────────────── */
+.knode-section { background: var(--deep); }
+.knode-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+  margin-top: 3rem;
+}
+.knode-tuple {
+  font-family: var(--f-mono);
+  font-size: .88rem;
+  color: var(--signal);
+  background: var(--void);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  line-height: 2;
+}
+.knode-tuple .label { color: var(--dim); }
+.knode-tuple .new { color: var(--amber); }
+.knode-components { display: flex; flex-direction: column; gap: .6rem; }
+.knode-comp {
+  display: flex; gap: .75rem; align-items: flex-start;
+  padding: .75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--void);
+  transition: border-color .2s;
+}
+.knode-comp:hover { border-color: var(--muted); }
+.knode-comp-sym {
+  font-family: var(--f-mono);
+  font-size: .9rem;
+  color: var(--signal);
+  min-width: 1.5rem;
+  margin-top: .05rem;
+}
+.knode-comp-sym.new { color: var(--amber); }
+.knode-comp-body strong {
+  display: block;
+  font-size: .85rem;
+  color: var(--bright);
+  font-weight: 500;
+  margin-bottom: .1rem;
+}
+.knode-comp-body span { font-size: .8rem; color: var(--dim); }
+.info-gain {
+  margin-top: 1.5rem;
+  padding: 1rem 1.2rem;
+  background: rgba(232,169,74,.05);
+  border: 1px solid rgba(232,169,74,.2);
+  border-radius: var(--r);
+  font-family: var(--f-mono);
+  font-size: .8rem;
+  color: var(--amber);
+  line-height: 1.6;
+}
+
+/* ── SEMANTIC GRAVITY ───────────────────────────────────── */
+.gravity-section { background: var(--void); }
+.gravity-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-top: 3rem;
+}
+#gravityCanvas {
+  width: 100%; height: 360px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--void);
+  display: block;
+}
+.gravity-text p {
+  font-size: .95rem;
+  color: var(--dim);
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+.gravity-text p strong { color: var(--text); font-weight: 500; }
+.analogy-row {
+  display: flex; flex-direction: column; gap: .5rem;
+  margin-top: 1.5rem;
+}
+.analogy-item {
+  display: flex; gap: 1rem; align-items: center;
+  padding: .7rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--panel);
+}
+.analogy-from { font-family: var(--f-mono); font-size: .75rem; color: var(--dim); min-width: 120px; }
+.analogy-arrow { color: var(--muted); font-size: .7rem; }
+.analogy-to { font-size: .82rem; color: var(--text); }
+.analogy-to strong { color: var(--signal); }
+
+/* ── HISC SECTION ───────────────────────────────────────── */
+.hisc-section { background: var(--deep); }
+.hisc-loop {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-top: 3rem;
+  flex-wrap: wrap;
+}
+.hisc-node {
+  flex: 1; min-width: 120px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1.2rem;
+  text-align: center;
+  position: relative;
+}
+.hisc-node.highlight {
+  border-color: var(--signal);
+  background: rgba(79,201,164,.06);
+}
+.hisc-node-label {
+  font-family: var(--f-mono);
+  font-size: .72rem;
+  color: var(--dim);
+  letter-spacing: .08em;
+  margin-bottom: .35rem;
+  text-transform: uppercase;
+}
+.hisc-node-val {
+  font-family: var(--f-serif);
+  font-size: 1.4rem;
+  color: var(--white);
+}
+.hisc-node.highlight .hisc-node-val { color: var(--signal); }
+.hisc-arrow {
+  font-family: var(--f-mono);
+  font-size: .8rem;
+  color: var(--muted);
+  padding: 0 .5rem;
+  flex-shrink: 0;
+  align-self: center;
+}
+.hisc-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.hisc-card {
+  padding: 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--void);
+}
+.hisc-card h4 {
+  font-family: var(--f-mono);
+  font-size: .75rem;
+  color: var(--signal);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: .5rem;
+}
+.hisc-card p { font-size: .82rem; color: var(--dim); line-height: 1.6; }
+
+/* ── SEMANTIC FORENSICS ─────────────────────────────────── */
+.forensics-section { background: var(--void); }
+.forensics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.forensics-card {
+  padding: 1.8rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  transition: border-color .25s, transform .25s var(--ease);
+}
+.forensics-card:hover {
+  border-color: var(--rust);
+  transform: translateY(-3px);
+}
+.forensics-icon { font-size: 1.6rem; margin-bottom: .75rem; }
+.forensics-card h3 {
+  font-family: var(--f-serif);
+  font-size: 1.1rem;
+  color: var(--white);
+  font-weight: 400;
+  margin-bottom: .5rem;
+}
+.forensics-card p { font-size: .85rem; color: var(--dim); line-height: 1.65; }
+.forensics-principle {
+  margin-top: 2.5rem;
+  padding: 1.5rem 2rem;
+  background: rgba(212,103,74,.05);
+  border: 1px solid rgba(212,103,74,.25);
+  border-radius: var(--r);
+  font-size: .92rem;
+  color: var(--dim);
+  line-height: 1.7;
+}
+.forensics-principle strong { color: var(--rust); }
+
+/* ── MARKETS ────────────────────────────────────────────── */
+.markets-section { background: var(--deep); }
+.markets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.market-card {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--void);
+  transition: border-color .2s;
+}
+.market-card:hover { border-color: var(--ice); }
+.market-price {
+  font-family: var(--f-mono);
+  font-size: .7rem;
+  color: var(--ice);
+  letter-spacing: .1em;
+  margin-bottom: .5rem;
+  text-transform: uppercase;
+}
+.market-card h3 {
+  font-family: var(--f-serif);
+  font-size: 1.1rem;
+  color: var(--white);
+  font-weight: 400;
+  margin-bottom: .5rem;
+}
+.market-card p { font-size: .82rem; color: var(--dim); line-height: 1.6; }
+
+/* ── VALUE SECTION ──────────────────────────────────────── */
+.value-section {
+  background: var(--void);
+  position: relative;
+  overflow: hidden;
+}
+.value-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 4rem;
+  align-items: center;
+  margin-top: 3rem;
+}
+#valueCanvas {
+  width: 100%; height: 300px;
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--deep);
+}
+.value-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.v-stat {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--panel);
+}
+.v-stat-val {
+  font-family: var(--f-serif);
+  font-size: 1.8rem;
+  color: var(--signal);
+  line-height: 1;
+  margin-bottom: .2rem;
+}
+.v-stat-label {
+  font-family: var(--f-mono);
+  font-size: .7rem;
+  color: var(--dim);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* ── TEAM ───────────────────────────────────────────────── */
+.team-section { background: var(--deep); }
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.team-card {
+  padding: 1.8rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--void);
+}
+.team-tag {
+  font-family: var(--f-mono);
+  font-size: .7rem;
+  color: var(--signal);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: .6rem;
+}
+.team-card h3 {
+  font-family: var(--f-serif);
+  font-size: 1.2rem;
+  color: var(--white);
+  font-weight: 400;
+  margin-bottom: .25rem;
+}
+.team-role {
+  font-family: var(--f-mono);
+  font-size: .72rem;
+  color: var(--dim);
+  letter-spacing: .06em;
+  margin-bottom: .75rem;
+}
+.team-card p { font-size: .83rem; color: var(--dim); line-height: 1.65; }
+
+/* ── CTA ────────────────────────────────────────────────── */
+.cta-section {
+  background: var(--void);
+  text-align: center;
+  padding: 8rem 2.5rem;
+}
+.cta-h2 {
+  font-family: var(--f-serif);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.2;
+  max-width: 700px;
+  margin: 0 auto 1.5rem;
+}
+.cta-h2 em { font-style: italic; color: var(--signal); }
+.cta-sub {
+  font-size: .95rem;
+  color: var(--dim);
+  max-width: 480px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+.cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ── FOOTER ─────────────────────────────────────────────── */
+footer {
+  padding: 2.5rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.footer-brand {
+  font-family: var(--f-serif);
+  font-size: 1rem;
+  color: var(--dim);
+}
+.footer-brand strong { color: var(--text); }
+.footer-note {
+  font-family: var(--f-mono);
+  font-size: .7rem;
+  color: var(--muted);
+  letter-spacing: .06em;
+}
+
+/* ── SCROLL REVEALS ─────────────────────────────────────── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .theall-grid, .knode-grid, .gravity-grid, .value-grid { grid-template-columns: 1fr; }
+  .hisc-loop { flex-direction: column; }
+  .hisc-arrow { transform: rotate(90deg); }
+  .hisc-info, .value-stats { grid-template-columns: 1fr; }
+  nav { padding: .75rem 1.25rem; }
+  .nav-links { display: none; }
+  section { padding: 4rem 1.25rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">Semantext<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#theory">Theory</a></li>
+    <li><a href="#pe">Prompt Events</a></li>
+    <li><a href="#knode">Knode</a></li>
+    <li><a href="#forensics">Forensics</a></li>
+    <li><a href="#team">Team</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Request Access</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><div class="hero-dot"></div>LLM-Human Hybridization</div>
+    <h1 class="hero-h1">
+      Your knowledge.<br>
+      <em>Finally yours.</em>
+    </h1>
+    <p class="hero-sub">
+      Every AI conversation generates genuine insight. Then the session ends.
+      <strong>Semantext captures the collapse events</strong> — the moments when
+      expert judgment causes meaning to precipitate out of the background — and
+      preserves them permanently as credentialed, compounding knowledge.
+    </p>
+    <div class="hero-category">Category: LLM-Human Hybridization · Method: Semantexting · Artifact: The knode</div>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('theory').scrollIntoView({behavior:'smooth'})">Explore the Theory</button>
+      <a href="#contact" class="btn-ghost">Request Early Access</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- THE-ALL SECTION -->
+<section class="theall-section" id="theory">
+  <div class="section-inner">
+    <div class="eyebrow indigo">The-All · The Semantic Universe</div>
+    <h2 class="section-h2">The-all contains <em>everything.</em><br>It reveals only what you ask for.</h2>
+    <p class="section-lead">A large language model is not a database. It is the cosmic microwave background of human knowledge — near-uniform, high-entropy, vast. Structure emerges when expert attention gravitates toward it.</p>
+    <div class="theall-grid reveal">
+      <div class="theall-canvas-wrap">
+        <canvas id="theallCanvas"></canvas>
+        <div class="theall-label">The-all · 𝓜 = P(y|x;θ)</div>
+      </div>
+      <div class="theall-text">
+        <p>Pierre Teilhard de Chardin spent his life arguing that <strong>knowledge is a field</strong>, not a product — a noosphere enveloping the Earth, as real as the atmosphere. The LLM makes his conjecture empirically visible. Trained on the corpus of human textual knowledge, it contains relationships and syntheses that <strong>no individual human put there</strong>.</p>
+        <div class="quote-block">
+          <p>"The-all before querying is a superposition of possible meanings. The expert's PE₁ is a measurement — it forces the distribution to collapse around a specific region. The knode is the collapsed state."</p>
+          <cite>— The Semantext Conjecture, May 2026</cite>
+        </div>
+        <p>Karl Popper called this World 3: objective knowledge that exists independently of any knower, waiting to be discovered rather than invented. Jorge Luis Borges called it the Library of Babel. Stephen Hawking showed how structure emerges from near-uniform backgrounds through the amplification of small fluctuations.</p>
+        <p><strong>The knode is not manufactured. It is found.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROMPT EVENTS -->
+<section class="pe-section" id="pe">
+  <div class="section-inner">
+    <div class="eyebrow amber">Prompt Events · The Method</div>
+    <h2 class="section-h2">The dance <em>requires a lead.</em></h2>
+    <p class="section-lead">Semantexting is not casual querying. It begins with a strong Initiating Prompt Event — a structured act of theory-making that contains a hypothesis, a domain frame, constraints, and an experimental design. The quality of everything that follows depends on the quality of PE₁.</p>
+    <div class="pe-cards reveal">
+      <div class="pe-card">
+        <div class="pe-label">PE₁</div>
+        <div class="pe-title">The Initiating Prompt</div>
+        <div class="pe-desc">The founding act. Contains domain hypothesis, theory of what the-all holds, proposed process, and experimental design. This is the first knode — generated by human judgment before the LLM responds.</div>
+      </div>
+      <div class="pe-card">
+        <div class="pe-label">PE₂</div>
+        <div class="pe-title">Framing Confirmation</div>
+        <div class="pe-desc">The LLM responds. Human confirms or redirects the theoretical frame. Extraction parameters tighten. The knode graph begins to form.</div>
+      </div>
+      <div class="pe-card">
+        <div class="pe-label">PE₃…</div>
+        <div class="pe-title">Domain Deepening</div>
+        <div class="pe-desc">Increasingly specific queries into a sub-region of the-all. Each exchange narrows semantic focus. Prior knode output becomes context for the next prompt.</div>
+      </div>
+      <div class="pe-card">
+        <div class="pe-label">PE_n</div>
+        <div class="pe-title">Knode Harvest</div>
+        <div class="pe-desc">Expert identifies a knowledge artifact worth preserving: a synthesis, conclusion, hypothesis, or framework. The knode is extracted, structured, credentialed, and added to the graph.</div>
+      </div>
+      <div class="pe-card">
+        <div class="pe-label">PE_n+1</div>
+        <div class="pe-title">Graph Extension</div>
+        <div class="pe-desc">New prompt references prior knodes and asks for connections, extensions, or contradictions. The graph deepens. New edges drawn by human judgment.</div>
+      </div>
+    </div>
+    <div class="pe-principle reveal">
+      <div class="pe-principle-icon">⟶</div>
+      <div class="pe-principle-text">
+        <strong>The PE sequence is the experimental record.</strong>
+        <span>Reading backwards through any Semantext session, you can trace the exact intellectual path by which the knode graph was constructed — the hypotheses tested, the frames applied, the moments of genuine insight. This backward traceability makes the Semantext method falsifiable and reproducible. The PE sequence is what distinguishes semantexting from casual AI conversation.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- KNODE -->
+<section class="knode-section" id="knode">
+  <div class="section-inner">
+    <div class="eyebrow teal">The Knode · The Artifact</div>
+    <h2 class="section-h2">Not a saved chat.<br><em>A neutron star of information.</em></h2>
+    <p class="section-lead">A knode is what remains when expert judgment collapses a region of the semantic background into extraordinary density. It retains full provenance. It emits — searchable, citable, connectable. Unlike a black hole, which loses its history, the knode keeps everything.</p>
+    <div class="knode-grid reveal">
+      <div>
+        <div class="knode-tuple">
+          k = (<span class="label">s</span>, <span class="label">τ</span>, <span class="label">D</span>, <span class="new">ε</span>, <span class="new">C</span>, <span class="new">t</span>)
+        </div>
+        <div class="knode-components">
+          <div class="knode-comp">
+            <div class="knode-comp-sym">s</div>
+            <div class="knode-comp-body"><strong>Semantic content</strong><span>The extracted insight as structured natural language</span></div>
+          </div>
+          <div class="knode-comp">
+            <div class="knode-comp-sym">τ</div>
+            <div class="knode-comp-body"><strong>Type classification</strong><span>Hypothesis · Conclusion · Synthesis · Framework · Definition</span></div>
+          </div>
+          <div class="knode-comp">
+            <div class="knode-comp-sym">D</div>
+            <div class="knode-comp-body"><strong>Domain vector</strong><span>Position in the semantic embedding space</span></div>
+          </div>
+          <div class="knode-comp">
+            <div class="knode-comp-sym new">ε</div>
+            <div class="knode-comp-body"><strong>Expert credential vector</strong><span>Professional identity and institutional attribution — new information not in the-all</span></div>
+          </div>
+          <div class="knode-comp">
+            <div class="knode-comp-sym new">C</div>
+            <div class="knode-comp-body"><strong>Graph connectivity vector</strong><span>Edges to related knodes — emergent structure not reducible to individual exchanges</span></div>
+          </div>
+          <div class="knode-comp">
+            <div class="knode-comp-sym new">t</div>
+            <div class="knode-comp-body"><strong>Timestamp + provenance chain</strong><span>Session ID, PE sequence reference, refinement history</span></div>
+          </div>
+        </div>
+        <div class="info-gain reveal">
+          I(k) = H(s) + H(τ) + H(D) + H(ε) + H(C) + H(t)<br>
+          H(ε) and H(C) are non-zero additions — information that does not exist in the-all
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:1rem;">Five core capabilities</div>
+        <div class="knode-components">
+          <div class="knode-comp"><div class="knode-comp-sym" style="color:var(--signal)">01</div><div class="knode-comp-body"><strong>Knode capture</strong><span>Real-time semantic extraction from AI conversations — no interruption to workflow</span></div></div>
+          <div class="knode-comp"><div class="knode-comp-sym" style="color:var(--signal)">02</div><div class="knode-comp-body"><strong>Semantic tagging + graph connection</strong><span>Knodes connect to each other, building a personal knowledge graph that reflects how you think</span></div></div>
+          <div class="knode-comp"><div class="knode-comp-sym" style="color:var(--amber)">03</div><div class="knode-comp-body"><strong>Provenance + ownership</strong><span>W3C Verifiable Credentials tie epistemic weight to professional identity</span></div></div>
+          <div class="knode-comp"><div class="knode-comp-sym" style="color:var(--signal)">04</div><div class="knode-comp-body"><strong>Meaning-based retrieval</strong><span>Find the insight from six months ago. Surface connections across domains. Semantic search, not keyword.</span></div></div>
+          <div class="knode-comp"><div class="knode-comp-sym" style="color:var(--ice)">05</div><div class="knode-comp-body"><strong>Qualified knowledge networks</strong><span>Share, license, or contribute knodes to shared knowledge bases on your own terms</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SEMANTIC GRAVITY -->
+<section class="gravity-section">
+  <div class="section-inner">
+    <div class="eyebrow rust">Semantic Gravity · The Physics</div>
+    <h2 class="section-h2">Knowledge doesn't accumulate.<br><em>It accretes.</em></h2>
+    <p class="section-lead">The cosmic microwave background is nearly uniform — but gravity amplifies density fluctuations into stars and galaxies. Expert attention does the same to the semantic background. Information accretion is not metaphor. It is a structural correspondence between two formally similar processes.</p>
+    <div class="gravity-grid reveal">
+      <canvas id="gravityCanvas"></canvas>
+      <div class="gravity-text">
+        <p>When an expert queries the-all with a strong PE₁, they are doing what gravity does to a density fluctuation: <strong>amplifying a perturbation</strong>, drawing information from the surrounding semantic space into a concentrated structure.</p>
+        <p>The knode is not a star — it is a <strong>neutron star</strong>. A neutron star sheds diffuse outer layers and compresses its core to extraordinary density, retaining the essential information of its origin. It is stable. It has provenance. It emits — like a pulsar, like a citeable artifact. Unlike a black hole, which loses its history, the neutron star keeps everything.</p>
+        <div class="analogy-row">
+          <div class="analogy-item"><span class="analogy-from">CMB radiation</span><span class="analogy-arrow">→</span><span class="analogy-to">The-all · <strong>𝓜</strong></span></div>
+          <div class="analogy-item"><span class="analogy-from">Density fluctuation</span><span class="analogy-arrow">→</span><span class="analogy-to">Semantic density region · <strong>PE₁ target</strong></span></div>
+          <div class="analogy-item"><span class="analogy-from">Gravity</span><span class="analogy-arrow">→</span><span class="analogy-to">Expert attention · <strong>Semantic gravity</strong></span></div>
+          <div class="analogy-item"><span class="analogy-from">Neutron star</span><span class="analogy-arrow">→</span><span class="analogy-to">Knode · <strong>k = (s,τ,D,ε,C,t)</strong></span></div>
+          <div class="analogy-item"><span class="analogy-from">Galaxy</span><span class="analogy-arrow">→</span><span class="analogy-to">Knode graph · <strong>I(𝒦) &gt; Σ I(kᵢ)</strong></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HISC -->
+<section class="hisc-section">
+  <div class="section-inner">
+    <div class="eyebrow indigo">HISC · The Conjecture</div>
+    <h2 class="section-h2">The model learns from <em>what experts find significant.</em></h2>
+    <p class="section-lead">Human-Guided Iterative Semantic Compression. Expert knode graphs, re-ingested into the LLM, produce model states informationally richer than the original. Each cycle converges toward W* — the limit state that optimally integrates distributional knowledge with expert judgment.</p>
+    <div class="hisc-loop reveal">
+      <div class="hisc-node">
+        <div class="hisc-node-label">The-all</div>
+        <div class="hisc-node-val">𝓜</div>
+      </div>
+      <div class="hisc-arrow">→</div>
+      <div class="hisc-node">
+        <div class="hisc-node-label">Expert pop.</div>
+        <div class="hisc-node-val">𝒦₁</div>
+      </div>
+      <div class="hisc-arrow">→</div>
+      <div class="hisc-node highlight">
+        <div class="hisc-node-label">Enriched</div>
+        <div class="hisc-node-val">W₁</div>
+      </div>
+      <div class="hisc-arrow">→</div>
+      <div class="hisc-node">
+        <div class="hisc-node-label">Expert pop.</div>
+        <div class="hisc-node-val">𝒦₂</div>
+      </div>
+      <div class="hisc-arrow">→</div>
+      <div class="hisc-node highlight">
+        <div class="hisc-node-label">Richer</div>
+        <div class="hisc-node-val">W₂</div>
+      </div>
+      <div class="hisc-arrow">→ …</div>
+      <div class="hisc-node" style="border-color:var(--amber);background:rgba(232,169,74,.06)">
+        <div class="hisc-node-label">Convergent</div>
+        <div class="hisc-node-val" style="color:var(--amber)">W*</div>
+      </div>
+    </div>
+    <div class="hisc-info reveal">
+      <div class="hisc-card"><h4>Information Gain</h4><p>ΔI = I(𝒦 | 𝓜) — strictly positive when expert priors are non-uniform. Experts are never random samplers.</p></div>
+      <div class="hisc-card"><h4>Convergence</h4><p>D_KL(W_{n+1} ‖ W_n) → 0 as cycles iterate. W* internalizes expert consensus — not the-all, but more useful.</p></div>
+      <div class="hisc-card"><h4>Emergent Structure</h4><p>I(𝒦) &gt; Σ I(kᵢ) — the graph encodes relational information not reducible to individual expert-AI interactions.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SEMANTIC FORENSICS -->
+<section class="forensics-section" id="forensics">
+  <div class="section-inner">
+    <div class="eyebrow rust">Semantic Forensics · The Application</div>
+    <h2 class="section-h2">Hidden structure in<br><em>complex corpora.</em></h2>
+    <p class="section-lead">The Semantext architecture is a general-purpose engine for finding structure no single expert can see. Any large, fragmented, multi-domain corpus where the connections cross disciplinary boundaries is a semantic forensics problem.</p>
+    <div class="forensics-grid reveal">
+      <div class="forensics-card">
+        <div class="forensics-icon">🔬</div>
+        <h3>Mito Cancer Atlas</h3>
+        <p>The first experiment. Metabolic biologists, mtDNA geneticists, clinical oncologists, and immunologists each contribute knodes from their discipline. The knode graph makes cross-domain connections visible that no single researcher could assemble. Re-ingestion generates hypotheses about what the full literature predicts should exist but has not yet been found.</p>
+      </div>
+      <div class="forensics-card">
+        <div class="forensics-icon">📰</div>
+        <h3>Investigative Journalism</h3>
+        <p>Three million pages of documents. Domain-expert journalists apply PE sequences to their sub-corpora. The knode graph reveals connection patterns invisible to any single reporter. Provenance preserved throughout — every knode traceable to the PE that generated it, and the journalist who made the judgment.</p>
+      </div>
+      <div class="forensics-card">
+        <div class="forensics-icon">⚖️</div>
+        <h3>Legal Research</h3>
+        <p>Complex litigation generates knowledge across financial forensics, regulatory law, corporate structure, and technical domains. Semantext captures the synthesis judgments lawyers generate through AI-assisted work — permanently, citably, and under attorney ownership.</p>
+      </div>
+      <div class="forensics-card">
+        <div class="forensics-icon">🧬</div>
+        <h3>Drug Investigation</h3>
+        <p>Financial records, intercepts, shipping manifests, chemical precursor data — each domain expert extracts knodes from their sub-corpus. The multi-domain knode graph makes the operational picture visible. The re-ingestion loop predicts what should be discoverable next.</p>
+      </div>
+    </div>
+    <div class="forensics-principle reveal">
+      <strong>The general principle:</strong> Any large, fragmented, multi-domain corpus where hidden structure crosses disciplinary boundaries is a semantic forensics problem. The Semantext architecture solves it by making cross-domain expert knowledge visible as a structured, connected, compounding graph rather than isolated reports.
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MARKETS -->
+<section class="markets-section">
+  <div class="section-inner">
+    <div class="eyebrow">Markets · Where Knowledge Is Already Expensive</div>
+    <h2 class="section-h2">Professionals already pay <em>for organized knowledge.</em></h2>
+    <p class="section-lead">LexisNexis and Westlaw charge $4,000–$10,000 per attorney per year to organize published documents. Semantext organizes the knowledge attorneys generate themselves.</p>
+    <div class="markets-grid reveal">
+      <div class="market-card">
+        <div class="market-price">$4K–$10K / seat / yr</div>
+        <h3>Legal Research</h3>
+        <p>1.3M U.S. legal professionals. Target pricing $1,200–$2,400/seat — additive to, not competitive with, existing research tools.</p>
+      </div>
+      <div class="market-card">
+        <div class="market-price">Institutional licensing</div>
+        <h3>Academic Research</h3>
+        <p>University research departments, national laboratories, independent research institutes. Department or research group site licenses.</p>
+      </div>
+      <div class="market-card">
+        <div class="market-price">MitoWorld beachhead</div>
+        <h3>Biomedical Research</h3>
+        <p>Direct access through MitoWorld.org and the Mito Cancer Atlas Working Group. ARIA Precision Mitochondria Programme recognized.</p>
+      </div>
+      <div class="market-card">
+        <div class="market-price">NLET network</div>
+        <h3>Education</h3>
+        <p>Students and educators. Direct access through NLET's community college relationships and the MindBot consumer layer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VALUE -->
+<section class="value-section">
+  <div class="section-inner">
+    <div class="eyebrow teal">Value Architecture</div>
+    <h2 class="section-h2">Not a filing cabinet.<br><em>A living graph.</em></h2>
+    <p class="section-lead">V = I(𝒦_n) / Σᵢ I(kᵢ). Every knode added increases the value of every knode already in the graph. The graph generates information that no individual knode contains. This is not accumulation. It is compounding.</p>
+    <div class="value-grid reveal">
+      <div>
+        <div class="value-stats">
+          <div class="v-stat"><div class="v-stat-val" id="knodeCount">0</div><div class="v-stat-label">Knodes captured</div></div>
+          <div class="v-stat"><div class="v-stat-val" id="connCount">0</div><div class="v-stat-label">Connections made</div></div>
+          <div class="v-stat"><div class="v-stat-val" id="multiplier">1×</div><div class="v-stat-label">Value multiplier V</div></div>
+          <div class="v-stat"><div class="v-stat-val" id="gainVal">+0%</div><div class="v-stat-label">vs. simple storage</div></div>
+        </div>
+        <div class="quote-block" style="margin-top:1.5rem">
+          <p>"Most knowledge tools are filing cabinets. You put things in. You take things out. The value is linear. Semantext is different."</p>
+          <cite>— Semantext Master Document, April 2026</cite>
+        </div>
+      </div>
+      <canvas id="valueCanvas"></canvas>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TEAM -->
+<section class="team-section" id="team">
+  <div class="section-inner">
+    <div class="eyebrow">Founding Team</div>
+    <h2 class="section-h2">People who have <em>done this before.</em></h2>
+    <div class="team-grid reveal">
+      <div class="team-card">
+        <div class="team-tag">Co-Founder · CEO</div>
+        <h3>Gordon Freedman</h3>
+        <div class="team-role">Knowledge Base LLC · NLET · MitoWorld</div>
+        <p>Former VP Global Education Strategy, Blackboard Inc. Founded NLET (2011), MitoWorld.org. Executive producer, A Brief History of Time (Sundance Grand Jury Prize, 1991). Senate Watergate Committee investigator. Author of "Google™ vs. Me™" (SAGE, 2014) — establishing the intellectual foundations of Semantext a decade before the problem became urgent.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-tag">Potential Start-Up Partner</div>
+        <h3>Steve Cederquist, PhD</h3>
+        <div class="team-role">University of Michigan School of Information, 2025</div>
+        <p>Dissertation: Making Informal Learning Legible: Alternative Digital Credentials for College Access. NSF-supported (Awards 2114840, 2115326, 2114738). Deep expertise in digital credential architecture, W3C Verifiable Credentials, and knowledge legibility — the direct technical foundation of the Semantext knode credential layer.</p>
+      </div>
+      <div class="team-card" style="border-style:dashed">
+        <div class="team-tag" style="color:var(--dim)">Position Open</div>
+        <h3 style="color:var(--dim)">Technical Co-Founder</h3>
+        <div class="team-role">Remote / Bay Area preferred</div>
+        <p>Seeking someone who has built with LLMs at the extraction/embedding layer. LangChain, LlamaIndex, vector databases, knowledge graphs, W3C Verifiable Credentials. Equity role. Real problem. Founding-stage opportunity. Contact: gordon.freedman@nlet.org</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="eyebrow" style="justify-content:center;display:flex;margin-bottom:1rem;">Built on Claude · Designed with Anthropic in mind</div>
+  <h2 class="cta-h2">The personal LexisNexis for<br>the <em>AI age.</em></h2>
+  <p class="cta-sub">We are looking for collaborators — technically, philosophically, or practically. If you are reading this, you are probably one of them.</p>
+  <div class="cta-btns">
+    <button class="btn-primary" onclick="window.location.href='mailto:gordon.freedman@nlet.org?subject=Semantext inquiry'">Contact Gordon Freedman</button>
+    <a href="https://www.NLET.org" class="btn-ghost" target="_blank">NLET.org</a>
+    <a href="https://www.MitoWorld.org" class="btn-ghost" target="_blank">MitoWorld.org</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand"><strong>Semantext</strong> · Knowledge Base LLC · Carmel Valley, CA</div>
+  <div class="footer-note">semantext.ai · semantext.org · Confidential · May 2026</div>
+</footer>
+
+<script>
+// ── HERO CANVAS — particle knode graph ──────────────────────
+(function(){
+  const cv = document.getElementById('heroCanvas');
+  const ctx = cv.getContext('2d');
+  let W, H, nodes = [], t = 0;
+  function resize(){ W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; }
+  window.addEventListener('resize', resize); resize();
+  // seed nodes
+  for(let i=0;i<38;i++) nodes.push({
+    x: Math.random()*100, y: Math.random()*100,
+    vx:(Math.random()-.5)*.12, vy:(Math.random()-.5)*.12,
+    r: Math.random()*2.8+1.2,
+    col: ['#4fc9a4','#7c6ee0','#e8a94a','#5cb3d4'][Math.floor(Math.random()*4)],
+    pulse: Math.random()*Math.PI*2
+  });
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    t += .008;
+    nodes.forEach(n=>{
+      n.x += n.vx; n.y += n.vy;
+      if(n.x<0||n.x>100) n.vx*=-1;
+      if(n.y<0||n.y>100) n.vy*=-1;
+      n.pulse += .025;
+    });
+    nodes.forEach((a,i)=>{
+      nodes.forEach((b,j)=>{
+        if(j<=i) return;
+        const dx=(a.x-b.x)/100*W, dy=(a.y-b.y)/100*H;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<160){
+          ctx.beginPath();
+          ctx.moveTo(a.x/100*W,a.y/100*H);
+          ctx.lineTo(b.x/100*W,b.y/100*H);
+          ctx.strokeStyle=`rgba(79,201,164,${.12*(1-d/160)})`;
+          ctx.lineWidth=.5;
+          ctx.stroke();
+        }
+      });
+    });
+    nodes.forEach(n=>{
+      const x=n.x/100*W, y=n.y/100*H;
+      const pr=n.r+Math.sin(n.pulse)*1.2;
+      ctx.beginPath();
+      ctx.arc(x,y,pr,0,Math.PI*2);
+      ctx.fillStyle=n.col;
+      ctx.globalAlpha=.7+Math.sin(n.pulse)*.2;
+      ctx.fill();
+      ctx.globalAlpha=1;
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── THE-ALL CANVAS — near-uniform field with emerging structure ─
+(function(){
+  const cv = document.getElementById('theallCanvas');
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+  let W, H, t=0;
+  function resize(){ W=cv.width=cv.offsetWidth; H=cv.height=cv.offsetHeight; }
+  window.addEventListener('resize',resize); resize();
+  // clusters representing density fluctuations
+  const clusters = [
+    {cx:.3,cy:.4,strength:1.2,col:'#7c6ee0'},
+    {cx:.65,cy:.3,strength:.9,col:'#7c6ee0'},
+    {cx:.5,cy:.65,strength:1.0,col:'#7c6ee0'},
+    {cx:.2,cy:.7,strength:.7,col:'#7c6ee0'},
+    {cx:.8,cy:.6,strength:.8,col:'#7c6ee0'},
+  ];
+  // emerging knodes from expert queries
+  const knodes=[];
+  let kTimer=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    t+=.01;
+    // background field dots
+    ctx.fillStyle='rgba(124,110,224,0.03)';
+    for(let i=0;i<W;i+=18) for(let j=0;j<H;j+=18){
+      const v = .5+Math.sin(i*.04+t)*Math.sin(j*.04+t*.7)*.15;
+      ctx.globalAlpha=v*.18;
+      ctx.beginPath();
+      ctx.arc(i,j,1.5,0,Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    // cluster glow
+    clusters.forEach(c=>{
+      const x=c.cx*W,y=c.cy*H;
+      const r=40+Math.sin(t*c.strength)*.8;
+      const g=ctx.createRadialGradient(x,y,0,x,y,r*c.strength*35);
+      g.addColorStop(0,'rgba(124,110,224,0.22)');
+      g.addColorStop(1,'rgba(124,110,224,0)');
+      ctx.fillStyle=g;
+      ctx.beginPath();
+      ctx.arc(x,y,r*c.strength*35,0,Math.PI*2);
+      ctx.fill();
+    });
+    // knodes emerging
+    kTimer++;
+    if(kTimer>90 && knodes.length<6){
+      kTimer=0;
+      const c=clusters[knodes.length%clusters.length];
+      knodes.push({x:c.cx*W+(Math.random()-.5)*40,y:c.cy*H+(Math.random()-.5)*40,age:0});
+    }
+    knodes.forEach(k=>{
+      k.age++;
+      const a=Math.min(k.age/40,1);
+      ctx.beginPath();
+      ctx.arc(k.x,k.y,5*a,0,Math.PI*2);
+      ctx.fillStyle=`rgba(79,201,164,${a*.9})`;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(k.x,k.y,12*a,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(79,201,164,${a*.25})`;
+      ctx.lineWidth=1;
+      ctx.stroke();
+      // draw edges between knodes
+      knodes.forEach((k2,j)=>{
+        if(k2===k) return;
+        const dx=k.x-k2.x, dy=k.y-k2.y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<120){
+          ctx.beginPath();
+          ctx.moveTo(k.x,k.y);
+          ctx.lineTo(k2.x,k2.y);
+          ctx.strokeStyle=`rgba(79,201,164,${.3*(1-d/120)*Math.min(k.age/40,1)*Math.min(k2.age/40,1)})`;
+          ctx.lineWidth=1;
+          ctx.stroke();
+        }
+      });
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── GRAVITY CANVAS — semantic accretion ─────────────────────
+(function(){
+  const cv=document.getElementById('gravityCanvas');
+  if(!cv) return;
+  const ctx=cv.getContext('2d');
+  let W,H,t=0;
+  function resize(){ W=cv.width=cv.offsetWidth; H=cv.height=cv.offsetHeight; }
+  window.addEventListener('resize',resize); resize();
+  // particles that accrete toward center
+  const parts=[];
+  for(let i=0;i<80;i++) parts.push({
+    x:(Math.random()-.5)*W*.9,
+    y:(Math.random()-.5)*H*.9,
+    vx:0,vy:0,
+    size:Math.random()*1.5+.5,
+    col:`rgba(${[124,110,224].join(',')},${Math.random()*.6+.2})`
+  });
+  // collapsed knodes
+  const stars=[{x:.3,y:.35,r:7,col:'#4fc9a4'},{x:.65,y:.6,r:5,col:'#e8a94a'},{x:.5,y:.2,r:6,col:'#5cb3d4'}];
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--void')||'#07080a';
+    ctx.fillRect(0,0,W,H);
+    t+=.008;
+    // background dots
+    ctx.fillStyle='rgba(124,110,224,0.04)';
+    for(let i=0;i<W;i+=20){
+      for(let j=0;j<H;j+=20){
+        ctx.globalAlpha=.08+Math.sin(i*.05+t)*Math.cos(j*.05+t*.8)*.04;
+        ctx.beginPath(); ctx.arc(i,j,1,0,Math.PI*2); ctx.fill();
+      }
+    }
+    ctx.globalAlpha=1;
+    // accretion toward star positions
+    parts.forEach(p=>{
+      const sx=stars[0].x*W,sy=stars[0].y*H;
+      const dx=sx-(p.x+W/2),dy=sy-(p.y+H/2);
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d>20){
+        p.vx+=dx/d*.04;
+        p.vy+=dy/d*.04;
+      } else {
+        p.x=(Math.random()-.5)*W*.9;
+        p.y=(Math.random()-.5)*H*.9;
+        p.vx=0;p.vy=0;
+      }
+      p.vx*=.96; p.vy*=.96;
+      p.x+=p.vx; p.y+=p.vy;
+      const rx=p.x+W/2,ry=p.y+H/2;
+      ctx.beginPath();
+      ctx.arc(rx,ry,p.size,0,Math.PI*2);
+      ctx.fillStyle=p.col;
+      ctx.fill();
+    });
+    // stars (knodes)
+    stars.forEach(s=>{
+      const x=s.x*W,y=s.y*H;
+      // glow
+      const g=ctx.createRadialGradient(x,y,0,x,y,s.r*4);
+      g.addColorStop(0,s.col.replace(')',',0.3)').replace('rgb','rgba'));
+      g.addColorStop(1,s.col.replace(')',',0)').replace('rgb','rgba'));
+      ctx.fillStyle=g;
+      ctx.beginPath();
+      ctx.arc(x,y,s.r*4,0,Math.PI*2);
+      ctx.fill();
+      // core
+      ctx.beginPath();
+      ctx.arc(x,y,s.r,0,Math.PI*2);
+      ctx.fillStyle=s.col;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── VALUE CANVAS — compounding curve ────────────────────────
+(function(){
+  const cv=document.getElementById('valueCanvas');
+  if(!cv) return;
+  const ctx=cv.getContext('2d');
+  let W,H,progress=0,animating=false;
+  function resize(){ W=cv.width=cv.offsetWidth; H=cv.height=cv.offsetHeight; }
+  window.addEventListener('resize',resize); resize();
+
+  // Observe when visible
+  const obs=new IntersectionObserver(entries=>{
+    if(entries[0].isIntersecting && !animating){ animating=true; draw(); }
+  },{threshold:.4});
+  obs.observe(cv);
+
+  // counter elements
+  const kEl=document.getElementById('knodeCount');
+  const cEl=document.getElementById('connCount');
+  const mEl=document.getElementById('multiplier');
+  const gEl=document.getElementById('gainVal');
+
+  function draw(){
+    progress = Math.min(progress+.012, 1);
+    ctx.clearRect(0,0,W,H);
+    const pad={l:40,r:20,t:20,b:30};
+    const iw=W-pad.l-pad.r, ih=H-pad.t-pad.b;
+
+    // grid
+    ctx.strokeStyle='rgba(255,255,255,0.04)';
+    ctx.lineWidth=1;
+    for(let i=1;i<5;i++){
+      ctx.beginPath();
+      ctx.moveTo(pad.l,pad.t+ih*i/5);
+      ctx.lineTo(pad.l+iw,pad.t+ih*i/5);
+      ctx.stroke();
+    }
+
+    // linear reference
+    ctx.beginPath();
+    ctx.moveTo(pad.l, pad.t+ih);
+    ctx.lineTo(pad.l+iw*progress, pad.t+ih-(ih*progress*.45));
+    ctx.strokeStyle='rgba(255,255,255,0.12)';
+    ctx.lineWidth=1;
+    ctx.setLineDash([4,4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    if(progress>.95){
+      ctx.fillStyle='rgba(255,255,255,0.3)';
+      ctx.font=`${10}px 'DM Mono', monospace`;
+      ctx.fillText('Linear storage',pad.l+iw*.6,pad.t+ih*.72);
+    }
+
+    // compounding curve
+    ctx.beginPath();
+    ctx.moveTo(pad.l,pad.t+ih);
+    for(let i=0;i<=100*progress;i++){
+      const x=pad.l+iw*(i/100);
+      const y=pad.t+ih-(ih*(1-Math.exp(-i*.04))*Math.pow(i/100,1.1)*.92);
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle='#4fc9a4';
+    ctx.lineWidth=2.5;
+    ctx.stroke();
+
+    // fill under curve
+    ctx.lineTo(pad.l+iw*progress, pad.t+ih);
+    ctx.lineTo(pad.l, pad.t+ih);
+    ctx.closePath();
+    const g=ctx.createLinearGradient(0,pad.t,0,pad.t+ih);
+    g.addColorStop(0,'rgba(79,201,164,0.18)');
+    g.addColorStop(1,'rgba(79,201,164,0)');
+    ctx.fillStyle=g;
+    ctx.fill();
+
+    // label
+    if(progress>.95){
+      ctx.fillStyle='#4fc9a4';
+      ctx.font=`11px 'DM Mono', monospace`;
+      ctx.fillText('V(n) = I(𝒦ₙ)/ΣI(kᵢ)',pad.l+iw*.35,pad.t+ih*.22);
+    }
+
+    // update counters
+    const k=Math.floor(progress*312);
+    const c=Math.floor(progress*progress*1840);
+    const m=(1+progress*progress*7.4).toFixed(1);
+    const gp=Math.floor(progress*progress*640);
+    if(kEl) kEl.textContent=k;
+    if(cEl) cEl.textContent=c.toLocaleString();
+    if(mEl) mEl.textContent=m+'×';
+    if(gEl) gEl.textContent='+'+gp+'%';
+
+    if(progress<1) requestAnimationFrame(draw);
+  }
+})();
+
+// ── SCROLL REVEAL ────────────────────────────────────────────
+const revEls = document.querySelectorAll('.reveal');
+const revObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:.12});
+revEls.forEach(el=>revObs.observe(el));
+</script>
+</body>
+</html>
